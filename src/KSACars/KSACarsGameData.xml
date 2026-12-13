@@ -62,8 +62,9 @@
         from the cabin it is seated in, and a seat with none is refused under life support. Stocked as
         Core's Gemini is, three days a kitten, which is about 48 kg that the mass box above leaves out
         so a stocked car weighs and turns as it did. An open car's air is the sky's, hence the room.
+        KSA packs ten times those meals into the storage volume unless MaxMeals holds it, as Core's does.
       -->
-      <Habitat Key="Cabin">
+      <Habitat Key="Cabin" MaxMeals="18">
         <HabitableVolume M3="4" />
         <StorageVolume M3="0.042" />
         <LocationAsmb X="0.60" Y="-0.25" />
@@ -212,8 +213,9 @@
         from the cabin it is seated in, and a seat with none is refused under life support. Stocked as
         Core's Gemini is, three days a kitten, which is about 93 kg that the mass box above leaves out
         so a stocked car weighs and turns as it did. An open car's air is the sky's, hence the room.
+        KSA packs ten times those meals into the storage volume unless MaxMeals holds it, as Core's does.
       -->
-      <Habitat Key="Cabin">
+      <Habitat Key="Cabin" MaxMeals="36">
         <HabitableVolume M3="8" />
         <StorageVolume M3="0.084" />
         <LocationAsmb X="0.55" Y="0.25" />
@@ -458,8 +460,9 @@
         from the cabin it is seated in, and a seat with none is refused under life support. Stocked as
         Core's Gemini is, three days a kitten, which is about 26 kg that the mass box above leaves out
         so a stocked car weighs and turns as it did. An open car's air is the sky's, hence the room.
+        KSA packs ten times those meals into the storage volume unless MaxMeals holds it, as Core's does.
       -->
-      <Habitat Key="Cabin">
+      <Habitat Key="Cabin" MaxMeals="9">
         <HabitableVolume M3="2" />
         <StorageVolume M3="0.021" />
         <LocationAsmb X="0.30" Y="-0.15" />

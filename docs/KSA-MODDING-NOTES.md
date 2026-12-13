@@ -1422,7 +1422,7 @@ kitten at the wheel is untouched, and an empty one had no control before either.
 
 **A cabin's food is sized by its storage volume and `MaxMeals`.** `Habitat.ComputeFullLoad` packs ten
 times the meals it used to into a volume, and Core caps its pods with `MaxMeals`; the cars' cabins
-are not capped, and take ten times the food they did.
+are capped at what they held before.
 
 **`Celestial`'s terrain is a `CelestialTerrain`**, `Celestial.Terrain`: `MaxTerrainHeightApprox`
 moved there, and `docs/KSA-TERRAIN.md` has what it now is. `GetTerrainHeightFromDir*` stayed on

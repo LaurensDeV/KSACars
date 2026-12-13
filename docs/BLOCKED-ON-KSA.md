@@ -38,7 +38,8 @@ Since 2026.11.10.5801, with the save's life-support rule on, which is the defaul
 out only into breathable air or with a suit filled from the Habitat zone its seat is in
 (`Vehicle.CheckEva`, `Vehicle.cs:3392`); without one KSA queues the request and drops it at the spawn
 (`EVADoor.cs:200`). So each car carries a cabin: a `<Habitat>`, an oxygen bottle and a water tank,
-stocked as Core's Gemini is at three days a kitten, its weight taken off the car's mass box so a stocked
+stocked as Core's Gemini is at three days a kitten (since 2026.12.7.6067 a cabin's `MaxMeals`, without
+which KSA packs ten times the meals into the same storage), its weight taken off the car's mass box so a stocked
 car weighs and turns as before. A seated crew lives off the cabin, and a car is no place to go hungry,
 so every frame `KsaWorld.StockCabin` queues KSA's own refill for a car whose cabin is a meal short:
 a meal goes every eight hours a kitten, long before the water, the oxygen or a canister runs out.
