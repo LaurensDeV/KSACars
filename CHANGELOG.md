@@ -1,3 +1,14 @@
+## [0.1.18](https://github.com/LaurensDeV/KSACars/compare/v0.1.17...v0.1.18) (2026-12-13)
+
+### Fixes
+
+* **cars:** hold each cabin to the meals it carried before ([46aa2bd](https://github.com/LaurensDeV/KSACars/commit/46aa2bdcb6413d5c084ef232695f5b943172dec1))
+* **crew:** keep an unflown car's kittens out of its own reflection ([542a559](https://github.com/LaurensDeV/KSACars/commit/542a55957c49c2c1e32cc4b81e8d875017d15f9d))
+
+### Build and packaging
+
+* **ksa:** retarget 2026.12.7.6067 ([8b62916](https://github.com/LaurensDeV/KSACars/commit/8b629161e7bacc646371ccc6ed5d1b6b3b60e51d))
+
 ## [0.1.17](https://github.com/LaurensDeV/KSACars/compare/v0.1.16...v0.1.17) (2026-11-25)
 
 ### Build and packaging
