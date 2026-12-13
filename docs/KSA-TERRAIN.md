@@ -290,8 +290,8 @@ engine either calls it or is coarser:
 | --- | --- |
 | `GetTerrainHeightFromDir{Ccf,Cce,Cci}(dir, accurate: true)` | the field itself, bicubic at mip 0 plus every modifier. **This is the ceiling.** |
 | `GetSurfacePositionEclFromDirCce(dir, accurate)` | the same call, returned as a position |
-| `Celestial.SampleHeightMapBilinear(TextureReference, double3)` | `public static`, raw base texture, no modifiers — strictly coarser |
-| `Celestial.SampleCubemapFaceSingleChannel(asset, texel, face)` | `public static`, one raw texel |
+| `CelestialTerrain.SampleHeightMapBilinear(TextureReference, double3)` | `public static`, raw base texture, no modifiers — strictly coarser |
+| `CelestialTerrain.SampleCubemapFaceSingleChannel(asset, texel, face)` | `public static`, one raw texel |
 | `TerrainImpactFinder.TryFind(body, trajectory, …)` | `public static`, does the crossing bisection for you — but samples `accurate: false` internally, so it is coarser than a crossing search on `accurate: true`. 24 bisection iterations plus a coarse march. |
 | `TerrainPatch` / the physics collision mesh | its public entry points want a `ReadOnlyPhysicsStates` ref struct a mod cannot construct, and its vertices come from `accurate: true` anyway |
 | `KSA.Rendering.BoundingVolumeHierarchy` | a builder for the raytracing acceleration structure, not a query API; its terrain triangles come from the same call (`:651`) |
@@ -304,15 +304,16 @@ exact call affordable.
 
 ## Two smaller things worth knowing
 
-**`MaxTerrainHeightApprox` is a sample, not a bound.**
-`Celestial.UpdateApproxTerrainAltitudes` (`:931`) computes it once at construction from **16,384**
-Fibonacci-spiral directions at `accurate: true` — about one sample per **176 km** on Earth
-(`sqrt(4*pi/16384) x 6,371 km`). Measured against the shipped `Earth_Height.ktx2` the spiral returns
-**~5,692 m** where the base field alone reaches **8,011 m** (and the template declares 8,631). So it
-can undershoot the true maximum, and a sphere built on it contains the terrain only up to that
-sampling. The alternative, `Astronomical.MaxTerrainRadius` (`Astronomical.cs:116`), is
-`MeanRadius + HeightReference.Maximum` — a hard bound on the base texture that does not bound the
-modifiers standing on top of it. Neither is a guarantee.
+**`MaxTerrainHeightApprox` is a search, not a bound.** Since 2026.12.7.6067 the terrain is a
+`CelestialTerrain` of its own, `Celestial.Terrain`, and `CelestialTerrain.UpdateApproxTerrainAltitudes`
+(`CelestialTerrain.cs:246`) samples 4,096 Fibonacci-spiral directions at `accurate: true`, beam-searches
+round the sixteen highest and round the height texture's own extreme texels, and keeps the highest it
+found. A body with modifiers has it worked out only in `SetupModifierRenderData`, after they load, and
+reads **0** until then; one without has it from the constructor. The spiral it replaced returned
+~5,692 m on Earth where the base field reaches 8,011; the search has not been measured, and nothing
+makes it the true maximum. The alternative, `Celestial.MaxTerrainRadius`
+(`Celestial.cs:152`), is `MeanRadius + HeightReference.Maximum`, a hard bound on the base texture that
+does not bound the modifiers standing on top of it. Neither is a guarantee.
 
 **A ground sample held across a frame is a frame of track old.** Sampling the ground once a frame
 and holding it across every sub-step stops a fast body on the surface as it was up to one frame of

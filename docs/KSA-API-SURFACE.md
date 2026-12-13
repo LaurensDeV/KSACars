@@ -7,7 +7,7 @@ This is the checklist for a KSA update: anything here that changed shape in the 
 build is a breaking change for this mod, and anything not here cannot be. See the
 `upgrade-ksa` skill, which diffs the decompiled sources against exactly this list.
 
-270 types and 591 members across 13 assemblies.
+272 types and 593 members across 13 assemblies.
 
 ## BepuPhysics
 
@@ -522,9 +522,6 @@ build is a breaking change for this mod, and anything not here cannot be. See th
 - `Brutal.Numerics.double3 GetVelocityEcl()`
 - `KSA.KeyHash get_Hash()`
 - `KSA.OrbitView OrbitView`
-- `KSA.PhysicalAtmosphere GetPhysicalAtmosphere()`
-- `KSA.Rendering.Water.Data.OceanReference GetOceanReference()`
-- `double get_MaxTerrainRadius()`
 - `double get_MeanRadius()`
 - `string get_Id()`
 - `void UpdatePerFrameData()`
@@ -592,11 +589,14 @@ build is a breaking change for this mod, and anything not here cannot be. See th
 - `Brutal.Numerics.doubleQuat GetCce2Ccf()`
 - `Brutal.Numerics.doubleQuat GetCcf2Cce()`
 - `KSA.CelestialTemplate get_BodyTemplate()`
+- `KSA.CelestialTerrain get_Terrain()`
+- `KSA.PhysicalAtmosphere GetPhysicalAtmosphere()`
+- `KSA.Rendering.Water.Data.OceanReference GetOceanReference()`
 - `double GetLatitudeFromCce(Brutal.Numerics.double3)`
 - `double GetLongitudeFromCce(Brutal.Numerics.double3)`
 - `double GetTerrainHeightFromDirCce(Brutal.Numerics.double3, bool)`
 - `double GetTerrainHeightFromDirCcf(Brutal.Numerics.double3, bool)`
-- `double get_MaxTerrainHeightApprox()`
+- `double get_MaxTerrainRadius()`
 
 ### KSA.CelestialSystem
 
@@ -607,6 +607,10 @@ build is a breaking change for this mod, and anything not here cannot be. See th
 ### KSA.CelestialTemplate
 
 - `System.Collections.Generic.List`1<KSA.LocationReference> Locations`
+
+### KSA.CelestialTerrain
+
+- `double get_MaxTerrainHeightApprox()`
 
 ### KSA.CharacterAvatar
 
@@ -675,6 +679,10 @@ build is a breaking change for this mod, and anything not here cannot be. See th
 - `bool TryResetForPool()`
 - `void DetectCollisions(double)`
 - `void Simulate(double, ref KSA.SimStep)`
+
+### KSA.CopyOnWriteList`1
+
+*referenced as a type only*
 
 ### KSA.CrewAssignmentWindow
 
@@ -917,7 +925,7 @@ build is a breaking change for this mod, and anything not here cannot be. See th
 - `Brutal.Numerics.double3 GetAngularVelocityCci()`
 - `Brutal.Numerics.doubleQuat GetCce2Cci()`
 - `Brutal.Numerics.doubleQuat GetCci2Cce()`
-- `System.Collections.Generic.List`1<KSA.IOrbiter> get_Children()`
+- `KSA.CopyOnWriteList`1<KSA.IOrbiter> get_Children()`
 - `double get_Mu()`
 
 ### KSA.IPosition
@@ -933,7 +941,7 @@ build is a breaking change for this mod, and anything not here cannot be. See th
 - `Brutal.Numerics.double3 PositionAsmb`
 - `KSA.KeyHash AssignedKittenHash`
 - `KSA.KittenRenderable get_Renderable()`
-- `void UpdateSeatedRenderable(KSA.IViewport, int, double, ref Brutal.Numerics.double4x4)`
+- `void UpdateSeatedRenderable(KSA.IViewport, int, double, ref Brutal.Numerics.double4x4, bool)`
 
 ### KSA.IVelocity
 
@@ -1209,6 +1217,7 @@ build is a breaking change for this mod, and anything not here cannot be. See th
 - `KSA.Vehicle get_ControlledVehicle()`
 - `KSA.VehicleEditor Editor`
 - `System.ReadOnlySpan`1<KSA.Vehicle> get_VehiclesInFrame()`
+- `bool ReceivesVesselReflectionProbe(KSA.IViewport, KSA.Vehicle)`
 - `bool get_DrawUI()`
 - `double GetPlayerDeltaTime()`
 - `void set_ControlledVehicle(KSA.Vehicle)`

@@ -2,7 +2,7 @@
 
 Everything here comes out of the shipped assemblies of **KSA build 2026.9.10.5438**, read with
 `tools/apidump`, or out of the StarMap sources, and was rechecked against **2026.9.22.5482**,
-**2026.10.7.5541**, **2026.10.10.5554**, **2026.10.13.5602**, **2026.10.19.5638**, **2026.10.25.5707**, **2026.11.10.5801**, **2026.11.16.5901** and **2026.11.25.5949** wherever each changed a type this mod uses. KSA is pre-release and unofficially moddable:
+**2026.10.7.5541**, **2026.10.10.5554**, **2026.10.13.5602**, **2026.10.19.5638**, **2026.10.25.5707**, **2026.11.10.5801**, **2026.11.16.5901**, **2026.11.25.5949** and **2026.12.7.6067** wherever each changed a type this mod uses. KSA is pre-release and unofficially moddable:
 none of this is documented by RocketWerkz, and **it will drift between game builds**. Re-run
 the dumper rather than trusting this file after an update.
 
@@ -1301,6 +1301,11 @@ of tonnes, `LargerRocks` to thousands.
 
 **A clutter static counts as terrain**, so hitting one too hard to move it is a ground impact.
 
+**Since 2026.12.7.6067 a vehicle's clutter colliders are loaded along where it is going.**
+`BubbleClutterStatics.Update` loads the cells its velocity sweeps in about a quarter of a second, and
+none of an ecotype once the vehicle's surface speed passes `ClutterEcotypePhysicalData.MaxRelevantSpeed`,
+240 m/s times the ecotype's largest object radius, or the sweep passes 8 cells. No car is that fast.
+
 ## Held controls are cleared on the controlled vehicle while the UI has the keyboard
 
 `Vehicle.ProcessInput` sets bits — `EngineFlags.ThrottleUp`/`ThrottleDown`, `ThrusterCommandFlags` —
@@ -1393,6 +1398,35 @@ near the horizon runs hundreds of kilometres, so its opacity spread evenly along
 bank behind an object 95 km off, which then shows through fog that hides the ground. For fog thinning
 exponentially the opacity-weighted mean distance is its scale, so that stretch builds up as
 `exp(-t / averaged distance)` instead.
+
+## What 2026.12.7.6067 changed under the cars
+
+Read from the decompiled source; **none of it has been seen in game.**
+
+**A reflection probe round the craft followed.** Six 128 px viewports of their own render a cubemap
+round it, one face a frame, and KSA leaves that craft out of them (`VesselReflectionProbe.Excludes`).
+Anything a mod draws per viewport runs for those faces too: `RoadDrawHook` draws the roads, the start and
+the racing line into them, which is right, and `SeatedCrewHook` skips the car the faces are round, which
+KSA's own `UpdateSeatedCrewRenderData` does through a private check. `IVASeat.UpdateSeatedRenderable`
+takes whether the craft is lit by the probe, from `Program.ReceivesVesselReflectionProbe`.
+
+**The main view draws opaque static meshes into a G-buffer and lights them after.**
+`StaticMeshRenderable.Draw` submits only its prepass there, so the roads, the start and the racing line,
+which `RuntimeMesh` makes with KSA's static PBR and prepass renderers, take the same path as KSA's own.
+
+**A craft's control can depend on a signal.** `Universe.Rules.RequireSignal`, on by default, gives a
+craft out of contact less than full authority (`Vehicle.ComputeAuthority`), and with an engine on and
+no signal KSA queues `MainEngineShutdown` every frame. An able kitten in a command pod gives full
+authority whatever the signal: each car's `<Control/>` is inside its `<Habitat>`, so a car with a
+kitten at the wheel is untouched, and an empty one had no control before either.
+
+**A cabin's food is sized by its storage volume and `MaxMeals`.** `Habitat.ComputeFullLoad` packs ten
+times the meals it used to into a volume, and Core caps its pods with `MaxMeals`; the cars' cabins
+are capped at what they held before.
+
+**`Celestial`'s terrain is a `CelestialTerrain`**, `Celestial.Terrain`: `MaxTerrainHeightApprox`
+moved there, and `docs/KSA-TERRAIN.md` has what it now is. `GetTerrainHeightFromDir*` stayed on
+`Celestial` and answers as before.
 
 ## Re-running the research
 
