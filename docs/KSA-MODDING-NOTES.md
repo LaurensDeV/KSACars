@@ -1406,8 +1406,8 @@ Read from the decompiled source; **none of it has been seen in game.**
 **A reflection probe round the craft followed.** Six 128 px viewports of their own render a cubemap
 round it, one face a frame, and KSA leaves that craft out of them (`VesselReflectionProbe.Excludes`).
 Anything a mod draws per viewport runs for those faces too: `RoadDrawHook` draws the roads, the start and
-the racing line into them, which is right, and `SeatedCrewHook` draws an unflown car's crew into the
-faces round that car, which KSA leaves out of them. `IVASeat.UpdateSeatedRenderable`
+the racing line into them, which is right, and `SeatedCrewHook` skips the car the faces are round, which
+KSA's own `UpdateSeatedCrewRenderData` does through a private check. `IVASeat.UpdateSeatedRenderable`
 takes whether the craft is lit by the probe, from `Program.ReceivesVesselReflectionProbe`.
 
 **The main view draws opaque static meshes into a G-buffer and lights them after.**

@@ -559,9 +559,11 @@ internal sealed class Buggies
         if (Active.Count == 0) return;
         Vehicle? flown = KsaWorld.ControlledVehicle;
         double dt = Program.GetPlayerDeltaTime();
+        // A reflection probe's faces are centred on the craft followed, and KSA leaves that craft out of them.
+        object? probed = viewport.Is(ViewportType.ReflectionProbe) ? viewport.GetCamera()?.Following : null;
         foreach (Entry e in Active.Values)
         {
-            if (ReferenceEquals(e.Craft, flown) || !KsaWorld.IsAlive(e.Craft)) continue;
+            if (ReferenceEquals(e.Craft, flown) || ReferenceEquals(e.Craft, probed) || !KsaWorld.IsAlive(e.Craft)) continue;
 
             double4x4 asmb2Ego = e.Craft.GetMatrixAsmb2Ego(viewport.GetCamera());
             bool reflected = Program.ReceivesVesselReflectionProbe(viewport, e.Craft);
