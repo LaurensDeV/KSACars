@@ -564,9 +564,10 @@ internal sealed class Buggies
             if (ReferenceEquals(e.Craft, flown) || !KsaWorld.IsAlive(e.Craft)) continue;
 
             double4x4 asmb2Ego = e.Craft.GetMatrixAsmb2Ego(viewport.GetCamera());
+            bool reflected = Program.ReceivesVesselReflectionProbe(viewport, e.Craft);
             foreach (IVASeat seat in e.Craft.Crew)
             {
-                seat.UpdateSeatedRenderable(viewport, inFrameIndex, dt, in asmb2Ego);
+                seat.UpdateSeatedRenderable(viewport, inFrameIndex, dt, in asmb2Ego, reflected);
             }
         }
     }

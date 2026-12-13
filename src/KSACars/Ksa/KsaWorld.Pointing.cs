@@ -26,16 +26,11 @@ internal static partial class KsaWorld
     // How high the terrain can possibly reach, as a bound the cheap reject may stand in front of
     // the exact test with.
     //
-    // Celestial.MaxTerrainHeightApprox is NOT such a bound, and using it gives false negatives. It
-    // is computed in the Celestial constructor, before Universe.SetupRenderData populates the
-    // modifiers, so erosion, dunes and detail contribute nothing -- and it samples a 16,384-point
-    // Fibonacci spiral, about 176 km apart on Earth. Measured against the shipped height texture it
-    // returns ~5,692 m where the base field alone reaches 8,011. A sightline six kilometres over the
-    // Himalayas is then declared unmasked without a single sample, which is the false negative
-    // CLAUDE.md's "a sphere containing the terrain cannot produce a false negative" forbids.
-    //
-    // Astronomical.MaxTerrainRadius is exact for the base field, straight off the template. Over-
-    // padding costs one thing: a contact high above the ground pays for samples it did not need.
+    // Celestial.Terrain.MaxTerrainHeightApprox is a search for the highest sample, not a bound, and
+    // on a body with modifiers it reads 0 until CelestialTerrain.SetupModifierRenderData has run.
+    // Celestial.MaxTerrainRadius is exact for the base field, straight off the template; padded for
+    // the modifiers, the only cost is samples a contact high above the ground did not need.
+    // docs/KSA-TERRAIN.md has both.
     private static double MaxTerrainHeightMetres(Celestial body)
     {
         try
@@ -44,11 +39,11 @@ internal static partial class KsaWorld
 
             return double.IsFinite(exact) && exact > 0.0
                        ? exact + TerrainModifierHeadroomMetres
-                       : body.MaxTerrainHeightApprox;
+                       : body.Terrain.MaxTerrainHeightApprox;
         }
         catch
         {
-            return body.MaxTerrainHeightApprox;
+            return body.Terrain.MaxTerrainHeightApprox;
         }
     }
 

@@ -20,7 +20,7 @@ moved with it. A citation is still a pointer rather than a proof: check before r
 Grounded **only** in the decompiled engine at
 `../ksa-game-assemblies/current/src`.
 All citations are relative to that root. Nothing here is taken from any mod's own code or docs.
-Build: **2026.11.25.5949**. Line numbers move on every KSA update, so a citation that does not land
+Build: **2026.12.7.6067**. Line numbers move on every KSA update, so a citation that does not land
 on what it claims means this file is behind the corpus, not that the corpus is wrong.
 
 > **Its citations and its viewport sections are against 2026.8.22.5348, and section 2 in particular
@@ -58,6 +58,12 @@ on what it claims means this file is behind the corpus, not that the corpus is w
 > `Program.OnFrame`'s order as it was. Rechecked, citations not re-derived.
 > 2026.11.25.5949 changed no camera or controller file. `Program.OnFrame` gained the save system's
 > restart and swap after `ImGui.Render()`, and kept its order otherwise. Rechecked, citations not re-derived.
+> 2026.12.7.6067 added six 128 px `ViewportType.ReflectionProbe` viewports, the faces of a cubemap round
+> the craft the main camera follows, each a `CameraMode.Fixed` camera following it, rendered through
+> `RenderViewport` before the main view while the graphics setting `VesselCubemapReflections` is on;
+> `ViewportRegistry.MAX_VIEWPORTS` went from 8 to 14. They are in `GameViews`, after Main, and
+> `FixedController.OnFrame` skips them. `Camera` also rebuilds its view matrices on a resize. The orbit
+> controller and its view are as they were. Rechecked, citations not re-derived.
 > 2026.9.4.5400 replaced the `Viewport` class with `IViewport` / `ViewportBase` /
 > `GameViewport` and moved the list into `ViewportRegistry` — so every `Viewport.cs:N` citation
 > below points at a file that no longer exists, and the claims naming `Program.Viewports`,

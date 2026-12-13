@@ -1,7 +1,7 @@
 # KSA assemblies this repository is known to build against.
 # Regenerate with ./tools/check-assemblies.sh <dir> --update after a KSA update,
 # and refresh the private ksa-game-assemblies repo to match - see CLAUDE.md.
-build 2026.11.25.5949
+build 2026.12.7.6067
 5bbd07c09f058025049e741e136a4e7ab8a68afe56f391f58072429f44262fbe  BepuPhysics.dll
 4666356f52ed46fce9707786cda72cfb6ba6460f8bcd789d75cb816a744643f6  BepuUtilities.dll
 33a4e916c4a63c96482ce6015620344a7ce621a63a94765e8220e93d239b4373  Brutal.Collections.dll
@@ -15,6 +15,6 @@ ce9b00719d9f8d71e092759102ff580f63c62627335e2e7bd783cb33bdac43e6  Brutal.Render.
 1f14d2014f70558abff67e2a856684ef63f271af4556a00a6a2e5f46d82437d2  Brutal.Strings.dll
 eb6d587f27dbc35d0ed13611528f9d03a428fc28fb75d6d871868c81c505067a  Brutal.Vulkan.dll
 70b278745da2e507698be35628a21fe94013f1c6d7dad5bcaf1b5f20a7e35b6d  Brutal.Vulkan.Abstractions.dll
-fa741419e287fb7f673fba3212be622b5fc27db91fa4a6632828fb9da7b15c7e  KSA.dll
-e89ab9f624b9bec13234b94a6ecce4e700929526b105b14b280abf247336919c  Planet.Core.dll
-83d3c2c77c1741b1019de2e076bdce467eedcd2806f526fdaacbc7e3240a6821  Planet.Render.Core.dll
+1580b79945f28abdcdbfaaca8124c3cc605cef62e7ce9f36e98cbd6fa621568b  KSA.dll
+143622beed34618e16293b70676aa5e63e98f4acf2d93aee134d6d6e840647b2  Planet.Core.dll
+e3e5614a528a2ff7b0f92b81be7d7282e05791fd3f7d80f17b1d9bd46e614ee7  Planet.Render.Core.dll
