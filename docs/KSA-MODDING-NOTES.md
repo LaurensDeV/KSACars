@@ -2,7 +2,7 @@
 
 Everything here comes out of the shipped assemblies of **KSA build 2026.9.10.5438**, read with
 `tools/apidump`, or out of the StarMap sources, and was rechecked against **2026.9.22.5482**,
-**2026.10.7.5541**, **2026.10.10.5554**, **2026.10.13.5602**, **2026.10.19.5638**, **2026.10.25.5707**, **2026.11.10.5801**, **2026.11.16.5901**, **2026.11.25.5949** and **2026.12.7.6067** wherever each changed a type this mod uses. KSA is pre-release and unofficially moddable:
+**2026.10.7.5541**, **2026.10.10.5554**, **2026.10.13.5602**, **2026.10.19.5638**, **2026.10.25.5707**, **2026.11.10.5801**, **2026.11.16.5901**, **2026.11.25.5949**, **2026.12.7.6067** and **2026.12.16.6121** wherever each changed a type this mod uses. KSA is pre-release and unofficially moddable:
 none of this is documented by RocketWerkz, and **it will drift between game builds**. Re-run
 the dumper rather than trusting this file after an update.
 
@@ -1427,6 +1427,61 @@ are capped at what they held before.
 **`Celestial`'s terrain is a `CelestialTerrain`**, `Celestial.Terrain`: `MaxTerrainHeightApprox`
 moved there, and `docs/KSA-TERRAIN.md` has what it now is. `GetTerrainHeightFromDir*` stayed on
 `Celestial` and answers as before.
+
+## What 2026.12.16.6121 changed under the cars
+
+Read from the decompiled source and from Core's own XML; **none of it has been seen in game.** Every
+member the mod binds to kept its name, its signature and its meaning; the one thing that needed a fix was
+in Core's content, where nothing compiles and nothing fails.
+
+**A gauge canvas can match on any one of its contexts, and Core's engine panel now names two.**
+`GaugeCanvas` gained `ContextMatch`, `All` or `Any`, and `IsContextVisible` reads
+`IsVisibleIn(VisibleInContext, ContextMatch)` where it read `IsVisibleInAll(VisibleInContext)`. Core's
+`EngineControl` canvas, the engine panel where a car's throttle is read, is now
+`ContextMatch="Any"` over `Engines` and `Thrusters` where it named `Engines` alone. `Ksa/HudHook.cs`
+matched a canvas whose context list was exactly `[Engines]`, so it stopped matching and a flying car
+showed no throttle: it now takes any canvas that names engines where that is all it names or where any
+one context is enough, and leaves an `All` canvas naming anything else to KSA. Nothing logged this, and
+nothing failed to load -- the panel simply was not drawn.
+
+**A command queued for a vehicle can now be held back or refused, by an ambient scope.**
+`InputEvents.TypedBuffer<T>.Add` on a command buffer -- `VehicleInputBuffer`, `FlightComputerInputBuffer`,
+`IActivateInputBuffer` and the rest built by `TypedBuffer<T>.ForCommands` -- reads the static
+`CommandDelay.Sending`: with no signal it drops the command and alerts, and with a light-speed delay it
+holds it until `CommandDelay.ArrivalTime` says it arrives. `Vehicle.OnKey` and `Part.OnDrawUi` run their
+whole body inside `using (CommandDelay.From(this))`, which is what puts a vehicle in that scope. A Harmony
+postfix runs after the scope is disposed, so the sprint key `Ksa/BoostHook.cs` queues from its `OnKey`
+postfix is added immediately whatever the signal. That is also what a car wants: `CommandDelay.ReachOf`
+answers `OnBoard` for any vehicle whose `AuthorityWithoutSignal` is `Full`, which a crewed car always is,
+so no key a car is driven with is ever delayed or refused.
+
+**`ControlAuthority` lost `AttitudeOnly` and `UploadedBurnsOnly` for one `NoSignal`**, and
+`Vehicle.ComputeAuthority` lost its `SignalLossControl` argument. `Vehicle.AuthorityWithoutSignal` is new,
+and is the authority the craft would have with the signal lost. The cars read neither.
+
+**Ground clutter went from exactly five LODs to one to eight, with impostors.**
+`GroundClutterRenderer.LOD_COUNT` is 8, `ClutterObjectTemplate` accepts 1 to 8 where it demanded 5, and
+`ClutterObjectTemplate.NumLods` is gone. The 16 by 16 instances a cell and the per-instance exclusion mask
+are untouched, so `Sim/ClutterGrid.cs` reckons the same positions and `Roads.ClearClutter` addresses the
+same bits.
+
+**The altitude density curve is clamped to its own spline's keys**, `GroundClutterPlacementData.AltitudeLutRange`,
+where it spanned the body's whole approximate height range. That changes whether an instance is placed, not
+which slot of which cell it stands in, so nothing the roads reckon moves.
+
+**`ColliderTemplate.IsAeroShape` lets a collider be left out of the aero mesh.** Nothing overrides it yet,
+and `PhysicsStates` still skips the air while a craft's `AerodynamicCdABody` is zero, so `Buggies.ShedGameDrag`
+works as it did. The day a shape overrides it, a car's wheel boxes could be declared out of the drag box
+instead.
+
+**`ConstraintSim`'s shapes registry spins instead of throwing.** `StartVehicleUpdate` now spin-waits for a
+mutation lock held by another thread, and throws only if the thread that holds it starts the update itself.
+The mod's `using ShapesUnlock` blocks never span a frame, so neither path is reached.
+
+**`PartTreeRenderData.WriteState` is unchanged**, which is what `Ksa/LensColourHook.cs` postfixes; only
+`GetHighlightBits` gained a yellow tint for a highlighted sequence. `Program.PrepareFrame` gained a wait on
+`JobSystems.CommsSolver` among its other worker waits, and `Program.OnFrame` and the private
+`Program.DrawFps` are identical.
 
 ## Re-running the research
 

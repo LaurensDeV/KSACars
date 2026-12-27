@@ -111,7 +111,7 @@ PR. It skips merges, reverts, `fixup!`/`squash!` and semantic-release's own `cho
 
 - **KSA install**: `/mnt/c/Program Files/Ahwoo/Games/Kitten Space Agency` (Windows game, WSL dev); `tools/ksa-game-dir.sh`
   also finds one unpacked by hand under `Program Files/Kitten Space Agency`
-- **KSA build these notes were taken against**: `2026.12.7.6067`
+- **KSA build these notes were taken against**: `2026.12.16.6121`
 - **StarMap 0.5.3** is the loader it runs under. Its API and Harmony are compiled against from NuGet
   (`StarMap.API` 0.5.3, `Lib.Harmony` 2.4.3, the same DLLs that release ships), pinned in the csproj
   and never copied into the output; neither `Import/` nor the private mirror holds them.
@@ -325,7 +325,7 @@ test build, and a new file under `Sim/` is tested the moment it exists.
 | `docs/FRAMES-AND-EPOCHS.md` | the epoch rules that follow from it, for anything drawn or timed |
 | `docs/KSA-CAMERAS.md` | what the engine does with cameras and viewports |
 | `docs/KSA-TERRAIN.md` | **where the engine thinks the ground is** — the height field's resolution and what `accurate` buys |
-| `docs/KSA-API-SURFACE.md` | **generated** — the 593 members an upgrade has to preserve |
+| `docs/KSA-API-SURFACE.md` | **generated** — the 594 members an upgrade has to preserve |
 | `docs/BLOCKED-ON-KSA.md` | **what the cars cannot do, or do only round the engine**, with what would unblock each |
 | `docs/CAR-BACKLOG.md` | the cars to build next, what each asks of the mod beyond data and art, and the GT3's helmet as photographed |
 | `.claude/skills/upgrade-ksa/` | the whole KSA-update procedure, as a skill |
@@ -455,8 +455,9 @@ ways KSA destroys a craft: the other breaks a part whose contact pressure passes
 and a car is one part, so each `<Part>` sets `CrashTolerance` far past anything a contact gives.
 
 **The throttle is shown on KSA's own gauge, on a panel KSA would otherwise hide.** The readout is on
-KSA's engine panel, drawn only for a craft with an `EngineController`; `Ksa/HudHook.cs` shows it for a
-car that flies. `KsaWorld.ShowThrottle` writes the mod's throttle into the
+KSA's engine panel, which Core draws only for a craft with an `EngineController` or a
+`ThrusterController`; `Ksa/HudHook.cs` shows it for a car that flies, for any canvas that names engines
+and nothing else it would also have to satisfy. `KsaWorld.ShowThrottle` writes the mod's throttle into the
 craft's each frame after the GUI pass, which is before KSA reads its gauges; KSA clamps it back to full
 in the next physics window, so it is never read back.
 

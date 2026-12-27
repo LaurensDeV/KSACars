@@ -7,7 +7,7 @@ This is the checklist for a KSA update: anything here that changed shape in the 
 build is a breaking change for this mod, and anything not here cannot be. See the
 `upgrade-ksa` skill, which diffs the decompiled sources against exactly this list.
 
-272 types and 593 members across 13 assemblies.
+273 types and 594 members across 13 assemblies.
 
 ## BepuPhysics
 
@@ -818,8 +818,13 @@ build is a breaking change for this mod, and anything not here cannot be. See th
 
 ### KSA.GaugeCanvas
 
+- `KSA.GaugeContextMatch ContextMatch`
 - `System.Collections.Generic.List`1<KSA.GaugeVisibilityFlag> VisibleInContext`
 - `bool IsContextVisible()`
+
+### KSA.GaugeContextMatch
+
+*referenced as a type only*
 
 ### KSA.GaugeVisibilityFlag
 
