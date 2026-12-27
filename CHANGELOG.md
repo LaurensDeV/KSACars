@@ -1,3 +1,13 @@
+## [0.1.19](https://github.com/LaurensDeV/KSACars/compare/v0.1.18...v0.1.19) (2026-12-27)
+
+### Fixes
+
+* **hud:** show a flying car's throttle on KSA's two-context engine panel ([54ae532](https://github.com/LaurensDeV/KSACars/commit/54ae532d0f8756714893bda2c66b1129a4bfdc61))
+
+### Build and packaging
+
+* **ksa:** retarget 2026.12.16.6121 ([dc08cc2](https://github.com/LaurensDeV/KSACars/commit/dc08cc2eaf3fbc762f89b689c2ff85466c28a05a))
+
 ## [0.1.18](https://github.com/LaurensDeV/KSACars/compare/v0.1.17...v0.1.18) (2026-12-13)
 
 ### Fixes
