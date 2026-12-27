@@ -1431,16 +1431,18 @@ moved there, and `docs/KSA-TERRAIN.md` has what it now is. `GetTerrainHeightFrom
 ## What 2026.12.16.6121 changed under the cars
 
 Read from the decompiled source and from Core's own XML; **none of it has been seen in game.** Every
-member the mod binds to kept its name, its signature and its meaning, and the one thing that broke is in
-Core's content, where nothing compiles and nothing fails.
+member the mod binds to kept its name, its signature and its meaning; the one thing that needed a fix was
+in Core's content, where nothing compiles and nothing fails.
 
 **A gauge canvas can match on any one of its contexts, and Core's engine panel now names two.**
 `GaugeCanvas` gained `ContextMatch`, `All` or `Any`, and `IsContextVisible` reads
 `IsVisibleIn(VisibleInContext, ContextMatch)` where it read `IsVisibleInAll(VisibleInContext)`. Core's
 `EngineControl` canvas, the engine panel where a car's throttle is read, is now
 `ContextMatch="Any"` over `Engines` and `Thrusters` where it named `Engines` alone. `Ksa/HudHook.cs`
-matches a canvas whose context list is exactly `[Engines]`, so it stopped matching and a flying car shows
-no throttle. Nothing logged it, and nothing failed to load -- the panel simply is not drawn.
+matched a canvas whose context list was exactly `[Engines]`, so it stopped matching and a flying car
+showed no throttle: it now takes any canvas that names engines where that is all it names or where any
+one context is enough, and leaves an `All` canvas naming anything else to KSA. Nothing logged this, and
+nothing failed to load -- the panel simply was not drawn.
 
 **A command queued for a vehicle can now be held back or refused, by an ambient scope.**
 `InputEvents.TypedBuffer<T>.Add` on a command buffer -- `VehicleInputBuffer`, `FlightComputerInputBuffer`,

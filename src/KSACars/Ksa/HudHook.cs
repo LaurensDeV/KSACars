@@ -75,8 +75,10 @@ internal static class HudHook
     {
         try
         {
-            // Only a canvas whose one condition is engines: any other it names is KSA's to judge.
-            if (__result || __instance.VisibleInContext is not [GaugeVisibilityFlag.Engines]) return;
+            // A canvas KSA hides for want of engines. Naming engines settles it only where that is all
+            // it names, or where any one of what it names is enough; under All the rest is KSA's to judge.
+            if (__result || !__instance.VisibleInContext.Contains(GaugeVisibilityFlag.Engines)) return;
+            if (__instance.VisibleInContext.Count > 1 && __instance.ContextMatch != GaugeContextMatch.Any) return;
             if (FlyingCarIsFlown) __result = true;
         }
         catch (Exception e)
